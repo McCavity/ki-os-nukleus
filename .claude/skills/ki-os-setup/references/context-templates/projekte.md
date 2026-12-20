@@ -11,7 +11,7 @@ Notiz, die wie das Projekt heißt (`{projektname}.md`, nicht `README.md` — son
 ```
 04-projects/{name}/
   {name}.md               — Ziel, Status, nächste Schritte
-  plan-YYYY-MM-DD.md      — Implementierungspläne
+  plan-{name}-YYYY-MM-DD.md — Implementierungspläne
   [weitere Dateien]       — Notizen, Recherche, Drafts
 ```
 
