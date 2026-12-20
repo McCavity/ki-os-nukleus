@@ -9,7 +9,7 @@ Projekten mehrdeutig.
 ```
 04-projects/{projektname}/
   {projektname}.md    — Ziel, Status, nächste Schritte
-  plan-YYYY-MM-DD.md  — Implementierungspläne (erstellt durch `/plan`)
+  plan-{projektname}-YYYY-MM-DD.md — Implementierungspläne (erstellt durch `/plan`)
   [weitere Dateien]    — Notizen, Recherche, Drafts
 ```
 

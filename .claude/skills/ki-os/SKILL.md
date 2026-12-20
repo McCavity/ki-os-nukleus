@@ -36,7 +36,8 @@ Launch erfolgt aus dem `ki-os`-Workspace (hier liegt `.claude/`); der Wissens-Va
    `KIOS_VAULT=$(python3 scripts/resolve_vault.py <sub-befehl> [--vault <slug>])`
    `<sub-befehl>` ist der Name des gerade laufenden Sub-Befehls (`start`, `capture`, `plan`,
    `review` oder `shutdown`) — jeder Sub-Befehl übergibt seine eigene Route; `vaults.json`
-   kennt für alle fünf einen Eintrag, aktuell alle auf den Vault-Slug `privat` gemappt.
+   kennt für alle fünf einen Eintrag; auf welchen Vault-Slug jeder zeigt, steht nur dort
+   (nicht hier fest annehmen, ein Workspace kann z. B. nur `demo` kennen).
    Dieser absolute Pfad ist ab jetzt **`$KIOS_VAULT`**. **ALLE** Vault-Datei-Zugriffe der Sub-Befehle laufen über `$KIOS_VAULT/…` (Read/Glob/Write mit dem aufgelösten Pfad).
 3. **Fehlerfall:** Scheitert die Auflösung (Pfad fehlt, Slug unbekannt → Resolver exit 1), **STOP** mit klarer Meldung. **Kein Fallback auf CWD** — sonst schreibt ein Command still in den Workspace statt in den Vault.
 
@@ -116,7 +117,8 @@ Implementierungsplan für ein Projekt erstellen.
 2. Falls Projekt in `$KIOS_VAULT/04-projects/` existiert: die Projekt-Notiz lesen für Kontext
    (Datei heißt wie der Ordner, `{name}.md` — nicht `README.md`)
 3. Falls neues Projekt: Ordner unter `$KIOS_VAULT/04-projects/` anlegen mit `{name}.md`
-4. Plan schreiben in `$KIOS_VAULT/04-projects/{name}/plan-{{DATUM}}.md`:
+4. Plan schreiben in `$KIOS_VAULT/04-projects/{name}/plan-{name}-{{DATUM}}.md`
+   (Projektname im Dateinamen, damit der Wikilink `[[plan-{name}-{{DATUM}}]]` über alle Projekte eindeutig bleibt):
 
 ```markdown
 # Plan: [Titel]
@@ -143,7 +145,8 @@ Implementierungsplan für ein Projekt erstellen.
 - [ ] [Woran erkennt man daß es fertig ist]
 ```
 
-5. Bestätigung: "Plan erstellt in [[projektname]]. [X] Schritte. Soll ich anfangen?"
+5. Projekt-Notiz `{name}.md` auf den Plan verlinken (`[[plan-{name}-{{DATUM}}]]`)
+6. Bestätigung: "Plan erstellt in [[projektname]]. [X] Schritte. Soll ich anfangen?"
 
 ---
 
